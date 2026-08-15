@@ -1,0 +1,84 @@
+package engine;
+
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL20.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
+public class Shader {
+
+    private final int programId;
+    private final Map<String, Integer> uniformIds;
+
+    public Shader(String vertexPath, String fragmentPath) {
+        programId = createShaderProgram(vertexPath, fragmentPath);
+        uniformIds = new HashMap<>();
+    }
+
+    private int createShaderProgram(String vertexPath, String fragmentPath) {
+        String vertexSource = ShaderLoader.load(vertexPath);
+        String fragmentSource = ShaderLoader.load(fragmentPath);
+
+        int vertexShader = compileShader(GL_VERTEX_SHADER, vertexSource);
+        int fragmentShader = compileShader(GL_FRAGMENT_SHADER, fragmentSource);
+
+        int program = glCreateProgram();
+        glAttachShader(program, vertexShader);
+        glAttachShader(program, fragmentShader);
+        glLinkProgram(program);
+        if (glGetProgrami(program, GL_LINK_STATUS) == GL_FALSE) {
+            String log = glGetProgramInfoLog(program);
+            throw new RuntimeException("Shader linking failed: " + log);
+        }
+        glDeleteShader(vertexShader);
+        glDeleteShader(fragmentShader);
+
+        return program;
+    }
+
+    private int compileShader(int code, String source) {
+        int shader = glCreateShader(code);
+        glShaderSource(shader, source);
+        glCompileShader(shader);
+        if (glGetShaderi(shader, GL_COMPILE_STATUS) == GL_FALSE) {
+            String log = glGetShaderInfoLog(shader);
+            throw new RuntimeException("Code: " + code + " Compiling shader failed: " + log);
+        }
+        return shader;
+    }
+
+    private int getUniformLocation(String name) {
+        Integer value = uniformIds.get(name);
+        if (value == null) {
+            int newValue = glGetUniformLocation(programId, name);
+            uniformIds.put(name, newValue);
+            return newValue;
+        } else {
+            return value;
+        }
+    }
+
+    public void use() {
+        glUseProgram(programId);
+    }
+
+    public void setMatrix4f(String name, Matrix4f data) {
+        float[] flat4x4f = new float[16];
+        data.get(flat4x4f);
+        glUniformMatrix4fv(getUniformLocation(name), false, flat4x4f);
+    }
+
+    public void setVector3f(String name, Vector3f data) {
+        float[] flat3x1f = new float[3];
+        data.get(flat3x1f);
+        glUniform3fv(getUniformLocation(name), flat3x1f);
+    }
+
+    public void setFloat(String name, float data) {
+        glUniform1f(getUniformLocation(name), data);
+    }
+}

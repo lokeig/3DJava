@@ -1,0 +1,46 @@
+package engine;
+
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.glfw.GLFW.*;
+
+import org.lwjgl.glfw.*;
+
+public class Window {
+
+    private final long windowId;
+
+    public Window(int width, int height, String name) {
+        if (!glfwInit()) {
+            throw new IllegalStateException("Failed to initialize GLFW");
+        }
+        windowId = glfwCreateWindow(width, height, name, NULL, NULL);
+        if (windowId == NULL) {
+            throw new RuntimeException("Failed to create windowId");
+        }
+        glfwMakeContextCurrent(windowId);
+        glfwSwapInterval(1);
+        glfwSetInputMode(windowId, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+    }
+
+    public long windowId() {
+        return windowId;
+    }
+
+    public boolean shouldClose() {
+        return glfwWindowShouldClose(windowId);
+    }
+
+    public void setResizeCallback(GLFWFramebufferSizeCallbackI callback) {
+        glfwSetFramebufferSizeCallback(windowId, callback);
+    }
+
+    public void update() {
+        glfwSwapBuffers(windowId);
+        glfwPollEvents();
+    }
+
+    public void destroy() {
+        glfwDestroyWindow(windowId);
+        glfwTerminate();
+    }
+}
