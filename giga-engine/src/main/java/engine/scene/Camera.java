@@ -1,4 +1,4 @@
-package engine;
+package engine.scene;
 
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -47,7 +47,7 @@ public class Camera {
     }
 
     public Vector3f right() {
-        return localDirection.set(1, 0, 0).rotateY(angle.y).rotateZ(angle.z).normalize();
+        return localDirection.set(1, 0, 0).rotateZ(angle.z).rotateY(angle.y).normalize();
     }
 
     public void setAspect(float aspect) {

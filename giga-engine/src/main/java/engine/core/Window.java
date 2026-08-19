@@ -1,4 +1,4 @@
-package engine;
+package engine.core;
 
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.glfw.GLFW.*;
@@ -15,7 +15,7 @@ public class Window {
         }
         windowId = glfwCreateWindow(width, height, name, NULL, NULL);
         if (windowId == NULL) {
-            throw new RuntimeException("Failed to create windowId");
+            throw new RuntimeException("Failed to create window");
         }
         glfwMakeContextCurrent(windowId);
         glfwSwapInterval(1);
@@ -28,6 +28,12 @@ public class Window {
 
     public boolean shouldClose() {
         return glfwWindowShouldClose(windowId);
+    }
+
+    public void fullScreen() {
+        long monitor = glfwGetPrimaryMonitor();
+        GLFWVidMode mode = glfwGetVideoMode(monitor);
+        glfwSetWindowMonitor(windowId, monitor, 0, 0, mode.width(), mode.height(), mode.refreshRate());
     }
 
     public void setResizeCallback(GLFWFramebufferSizeCallbackI callback) {
@@ -43,4 +49,5 @@ public class Window {
         glfwDestroyWindow(windowId);
         glfwTerminate();
     }
+
 }

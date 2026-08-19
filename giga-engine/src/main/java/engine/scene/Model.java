@@ -1,4 +1,6 @@
-package engine;
+package engine.scene;
+
+import engine.mesh.Mesh;
 
 import org.joml.Matrix4f;
 import org.joml.Vector3f;

@@ -1,4 +1,4 @@
-package engine;
+package engine.rendering;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,7 +11,7 @@ public class ShaderLoader {
             if (inputStream == null) {
                 throw new RuntimeException("Shader not found: " + path);
             }
-            return new String(inputStream.readAllBytes(),StandardCharsets.UTF_8);
+            return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
             throw new RuntimeException("Failed to load shader: " + path, e);
         }

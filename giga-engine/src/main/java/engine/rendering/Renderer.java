@@ -1,8 +1,10 @@
-package engine;
+package engine.rendering;
 
 import static org.lwjgl.opengl.GL.*;
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL30.*;
+
+import engine.scene.*;
 
 public class Renderer {
 

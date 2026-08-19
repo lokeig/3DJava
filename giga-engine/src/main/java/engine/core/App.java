@@ -1,4 +1,4 @@
-package engine;
+package engine.core;
 
 public class App {
     public static void main(String[] args) {

@@ -1,4 +1,4 @@
-package engine;
+package engine.core;
 
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11.*;
@@ -7,6 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.joml.Vector3f;
+
+import engine.input.*;
+import engine.mesh.*;
+import engine.rendering.*;
+import engine.scene.*;
 
 public class Engine {
 
@@ -75,7 +80,7 @@ public class Engine {
             lastTime = currentTime;
 
             models.get(0).rotation().x += deltaTime;
-            
+
             models.get(1).rotation().y += deltaTime;
             models.get(1).rotation().z += deltaTime;
             models.get(1).scale().x += deltaTime * 0.1;
@@ -85,6 +90,9 @@ public class Engine {
                 renderer.render(model, camera);
             }
             handleControls(deltaTime);
+            if (input.isKeyDown(GLFW_KEY_ESCAPE)) {
+                break;
+            }
             renderer.setBackgroundColor(0.6f, 0.3f, 0.3f);
             window.update();
         }
@@ -115,6 +123,10 @@ public class Engine {
         }
         if (input.isKeyDown(GLFW_KEY_RIGHT)) {
             camera.angle().z -= cameraSpeed * deltaTime;
+        }
+
+        if (input.isKeyDown(GLFW_KEY_F)) {
+            window.fullScreen();
         }
     }
 }

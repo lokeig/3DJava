@@ -1,4 +1,4 @@
-package engine;
+package engine.mesh;
 
 public class MeshMaker {
 
@@ -70,27 +70,4 @@ public class MeshMaker {
         };
         return new Mesh(vertices, indices);
     }
-
-    // public static Model pyramid() {
-    // Vertex[] vertices = new Vertex[] {
-    // new Vertex(-1.0f, -1.0f, -1.0f, 1, 0, 0, ),
-    // new Vertex(1.0f, -1.0f, -1.0f, 0, 1, 0, ),
-    // new Vertex(-1.0f, -1.0f, 1.0f, 0, 0, 1, ),
-    // new Vertex(1.0f, -1.0f, 1.0f, 0, 0, 1, ),
-    // new Vertex(0.0f, 1.0f, 0.0f, 1, 1, 0, ),
-    // };
-    // int[] indices = {
-    // 0, 1, 4,
-    // 0, 2, 4,
-    // 1, 3, 4,
-    // 2, 3, 4,
-
-    // 0, 1, 2,
-    // 1, 2, 3
-
-    // };
-    // Mesh mesh = new Mesh(vertices, indices);
-    // pyramid = new Model(mesh);
-    // pyramid.position().z = -2;
-    // }
 }
