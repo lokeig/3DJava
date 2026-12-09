@@ -78,7 +78,15 @@ public class Shader {
         glUniform3fv(getUniformLocation(name), flat3x1f);
     }
 
+    public void setInt(String name, int data) {
+        glUniform1i(getUniformLocation(name), data);
+    }
+
     public void setFloat(String name, float data) {
         glUniform1f(getUniformLocation(name), data);
+    }
+
+    public void setBool(String name, boolean data) {
+        glUniform1i(getUniformLocation(name), data ? 1 : 0);
     }
 }

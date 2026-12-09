@@ -37,6 +37,16 @@ public class VertexArray {
         glEnableVertexAttribArray(2);
     }
 
+    public void addUVAttribute() {
+        glVertexAttribPointer(3, 2, GL_FLOAT, false, stride, 9L * Float.BYTES);
+        glEnableVertexAttribArray(3);
+    }
+
+    public void addTangentAttribute() {
+        glVertexAttribPointer(4, 3, GL_FLOAT, false, stride, 11L * Float.BYTES);
+        glEnableVertexAttribArray(4);
+    }
+
     public void dispose() {
         glDeleteVertexArrays(id);
     }

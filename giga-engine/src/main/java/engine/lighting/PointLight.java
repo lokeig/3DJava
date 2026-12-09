@@ -5,12 +5,12 @@ import org.joml.Vector3f;
 public class PointLight {
 
     private final Vector3f position = new Vector3f();
-    private final Vector3f color = new Vector3f(1, 1, 1);
+    private final Vector3f color = new Vector3f(1.0f);
 
     private float intensity = 1.0f;
-    private float distance = 1.0f;
+    private float range = 1.0f;
 
-    public Vector3f getPosition() {
+    public Vector3f position() {
         return position;
     }
 
@@ -18,7 +18,7 @@ public class PointLight {
         position.set(x, y, z);
     }
 
-    public Vector3f getColor() {
+    public Vector3f color() {
         return color;
     }
 
@@ -26,7 +26,7 @@ public class PointLight {
         color.set(r, g, b);
     }
 
-    public float getIntensity() {
+    public float intensity() {
         return intensity;
     }
 
@@ -34,11 +34,11 @@ public class PointLight {
         this.intensity = intensity;
     }
 
-    public float getDistance() {
-        return distance;
+    public float range() {
+        return range;
     }
 
-    public void setDistance(float constant) {
-        this.distance = constant;
+    public void setRange(float constant) {
+        this.range = constant;
     }
 }

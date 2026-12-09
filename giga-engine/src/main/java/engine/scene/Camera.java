@@ -12,7 +12,6 @@ public class Camera {
 
     private final Vector3f position;
     private final Vector3f angle;
-
     private final Vector3f localDirection;
 
     private final Matrix4f projectionMatrix;

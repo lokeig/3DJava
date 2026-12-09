@@ -12,14 +12,18 @@ public class Mesh {
         this.vertexArray = new VertexArray();
 
         vertexArray.bind();
-        vertexBuffer.bind();
         indexBuffer.bind();
+        vertexBuffer.bind();
 
         vertexArray.addPositionAttribute();
         vertexArray.addColorAttribute();
         vertexArray.addNormalAttribute();
-        
+        vertexArray.addUVAttribute();
+        vertexArray.addTangentAttribute();
+
         vertexArray.unbind();
+        indexBuffer.unbind();
+        vertexBuffer.unbind();
     }
 
     private float[] flattenVertices(Vertex[] vertices) {

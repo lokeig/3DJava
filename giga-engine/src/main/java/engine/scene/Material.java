@@ -1,34 +1,44 @@
 package engine.scene;
 
-import org.joml.Vector3f;
-
 public class Material {
-    
-    private final Vector3f ambient;
-    private final Vector3f diffuse;
-    private final Vector3f specular;
+
+    private final MaterialNode ambient;
+    private final MaterialNode diffuse;
+    private final MaterialNode specular;
+    private final MaterialNode normal;
     private final float shininess;
 
-    public Material(Vector3f ambient, Vector3f diffuse, Vector3f specular, float shininess) {
+    public Material(
+            MaterialNode ambient,
+            MaterialNode diffuse,
+            MaterialNode specular,
+            MaterialNode normal,
+            float shininess) {
         this.ambient = ambient;
         this.diffuse = diffuse;
         this.specular = specular;
+        this.normal = normal;
         this.shininess = shininess;
     }
 
-    public Vector3f ambient() {
+    public MaterialNode ambient() {
         return ambient;
     }
 
-    public Vector3f diffuse() {
+    public MaterialNode diffuse() {
         return diffuse;
     }
 
-    public Vector3f specular() {
+    public MaterialNode specular() {
         return specular;
+    }
+
+    public MaterialNode normal() {
+        return normal;
     }
 
     public float shininess() {
         return shininess;
     }
+
 }

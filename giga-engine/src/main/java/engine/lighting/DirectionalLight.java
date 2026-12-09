@@ -4,11 +4,16 @@ import org.joml.Vector3f;
 
 public class DirectionalLight {
 
-    private final Vector3f color = new Vector3f(1, 1, 1);
-    private final Vector3f direction = new Vector3f(0, -1, 0);
+    private final Vector3f color; 
+    private final Vector3f direction;
+    private float intensity;
 
-    private float intensity = 1.0f;
-
+    public DirectionalLight() {
+        color = new Vector3f(1.0f);
+        direction = new Vector3f(-1.0f);
+        intensity = 1.0f;
+    }
+    
     public Vector3f getColor() {
         return color;
     }
@@ -17,19 +22,11 @@ public class DirectionalLight {
         color.set(r, g, b);
     }
 
-    public float red() {
-        return color.x;
+    public Vector3f color() {
+        return color;
     }
 
-    public float green() {
-        return color.y;
-    }
-
-    public float blue() {
-        return color.z;
-    }
-
-    public Vector3f getDirection() {
+    public Vector3f direction() {
         return direction;
     }
 
@@ -37,7 +34,7 @@ public class DirectionalLight {
         direction.set(x, y, z).normalize();
     }
 
-    public float getIntensity() {
+    public float intensity() {
         return intensity;
     }
 

@@ -1,9 +1,9 @@
 package engine.scene;
 
-import engine.mesh.Mesh;
-
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+
+import engine.mesh.Mesh;
 
 public class Model {
 

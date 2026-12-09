@@ -3,13 +3,8 @@ package engine.core;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import org.joml.Vector3f;
-
 import engine.input.*;
-import engine.mesh.*;
+import engine.lighting.LightManager;
 import engine.rendering.*;
 import engine.scene.*;
 
@@ -18,7 +13,8 @@ public class Engine {
     private final Window window;
     private final Renderer renderer;
     private final Camera camera;
-    private final List<Model> models;
+    private final ModelManager models;
+    private final LightManager lights;
     private final InputManager input;
 
     public Engine() {
@@ -29,74 +25,47 @@ public class Engine {
 
         float fov = (float) Math.toRadians(75.0);
         float aspect = width / (float) height;
-        camera = new Camera(fov, aspect, 0.001f, 10000.0f);
-
-        renderer = new Renderer();
-
+        camera = new Camera(fov, aspect, 0.001f, 5e20f);
+        
         window.setResizeCallback((window, newWidth, newHeight) -> {
             glViewport(0, 0, newWidth, newHeight);
             camera.setAspect(newWidth / (float) newHeight);
-        });
+        });        
+        lights = new LightManager();
+        models = new ModelManager();
+        SceneSetup.init(lights, models);
+
+        renderer = new Renderer(lights);
         input = new InputManager(window.windowId());
-        models = new ArrayList<>();
-        setupModels();
-    }
-
-    private void setupModels() {
-        Vector3f ambient = new Vector3f(0.1f);
-        Vector3f diffuse = new Vector3f(0.5f);
-        Vector3f specular = new Vector3f(0.5f);
-
-        Material defaultMat = new Material(ambient, diffuse, specular, 32.0f);
-
-        Model cube1 = new Model(MeshMaker.cube(), defaultMat);
-        cube1.position().z = 5;
-        Model cube2 = new Model(MeshMaker.cube(), defaultMat);
-        cube2.position().z = -5;
-
-        Model cube3 = new Model(MeshMaker.cube(), defaultMat);
-        cube3.position().x = 5;
-        Model cube4 = new Model(MeshMaker.cube(), defaultMat);
-        cube4.position().x = -5;
-
-        Model cube5 = new Model(MeshMaker.cube(), defaultMat);
-        cube5.position().y = 5;
-        Model cube6 = new Model(MeshMaker.cube(), defaultMat);
-        cube6.position().y = -5;
-
-        models.add(cube1);
-        models.add(cube2);
-        models.add(cube3);
-        models.add(cube4);
-        models.add(cube5);
-        models.add(cube6);
     }
 
     public void start() {
         double lastTime = glfwGetTime();
         while (!window.shouldClose()) {
-            double currentTime = glfwGetTime();
-            float deltaTime = (float) (currentTime - lastTime);
-            lastTime = currentTime;
-
-            models.get(0).rotation().x += deltaTime;
-
-            models.get(1).rotation().y += deltaTime;
-            models.get(1).rotation().z += deltaTime;
-            models.get(1).scale().x += deltaTime * 0.1;
-
-            renderer.clearScreen();
-            for (Model model : models) {
-                renderer.render(model, camera);
-            }
-            handleControls(deltaTime);
             if (input.isKeyDown(GLFW_KEY_ESCAPE)) {
                 break;
             }
-            renderer.setBackgroundColor(0.6f, 0.3f, 0.3f);
-            window.update();
+            double currentTime = glfwGetTime();
+            float deltaTime = (float) (currentTime - lastTime);
+            lastTime = currentTime;
+            update(deltaTime);
         }
         window.destroy();
+    }
+
+    private void update(float deltaTime) {
+        models.getModel("cube1").rotation().x += deltaTime;
+        models.getModel("cube2").rotation().y += deltaTime;
+        models.getModel("cube2").rotation().z += deltaTime;
+        // models.get(1).scale().x += deltaTime * 0.1;
+
+        renderer.clearScreen();
+        for (Model model : models.getModels()) {
+            renderer.render(model, camera);
+        }
+        handleControls(deltaTime);
+        renderer.setBackgroundColor(0.6f, 0.3f, 0.3f);
+        window.update();
     }
 
     private void handleControls(float deltaTime) {
