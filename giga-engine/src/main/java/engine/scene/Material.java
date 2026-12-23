@@ -41,4 +41,10 @@ public class Material {
         return shininess;
     }
 
+    public void destroy() {
+        ambient.destroy();
+        diffuse.destroy();
+        specular.destroy();
+        normal.destroy();
+    }
 }

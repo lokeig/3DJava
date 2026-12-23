@@ -52,14 +52,13 @@ public class Shader {
     }
 
     private int getUniformLocation(String name) {
-        Integer value = uniformIds.get(name);
-        if (value == null) {
+        Integer cachedLocation = uniformIds.get(name);
+        if (cachedLocation == null) {
             int newValue = glGetUniformLocation(programId, name);
             uniformIds.put(name, newValue);
             return newValue;
-        } else {
-            return value;
         }
+        return cachedLocation;
     }
 
     public void use() {
@@ -73,9 +72,7 @@ public class Shader {
     }
 
     public void setVector3f(String name, Vector3f data) {
-        float[] flat3x1f = new float[3];
-        data.get(flat3x1f);
-        glUniform3fv(getUniformLocation(name), flat3x1f);
+        glUniform3f(getUniformLocation(name), data.x, data.y, data.z);
     }
 
     public void setInt(String name, int data) {
@@ -88,5 +85,10 @@ public class Shader {
 
     public void setBool(String name, boolean data) {
         glUniform1i(getUniformLocation(name), data ? 1 : 0);
+    }
+
+    public void destroy() {
+        glDeleteProgram(programId);
+        uniformIds.clear();
     }
 }

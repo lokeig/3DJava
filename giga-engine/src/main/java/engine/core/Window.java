@@ -2,6 +2,7 @@ package engine.core;
 
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.opengl.GL.*;
 
 import org.lwjgl.glfw.*;
 
@@ -20,6 +21,7 @@ public class Window {
         glfwMakeContextCurrent(windowId);
         glfwSwapInterval(1);
         glfwSetInputMode(windowId, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+        createCapabilities();
     }
 
     public long windowId() {
@@ -42,7 +44,6 @@ public class Window {
 
     public void update() {
         glfwSwapBuffers(windowId);
-        glfwPollEvents();
     }
 
     public void destroy() {

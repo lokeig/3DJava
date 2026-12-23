@@ -16,6 +16,11 @@ public class Texture {
         id = glGenTextures();
         glBindTexture(GL_TEXTURE_2D, id);
 
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+
         int width = image.width();
         int height = image.height();
         ByteBuffer pixels = image.pixels();
@@ -33,5 +38,9 @@ public class Texture {
 
     public int id() {
         return id;
+    }
+
+    public void destroy() {
+        glDeleteTextures(id);
     }
 }

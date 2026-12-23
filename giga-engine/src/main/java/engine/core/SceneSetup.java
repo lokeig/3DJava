@@ -1,7 +1,5 @@
 package engine.core;
 
-import java.util.List;
-
 import engine.lighting.AmbientLight;
 import engine.lighting.DirectionalLight;
 import engine.lighting.LightManager;
@@ -9,10 +7,8 @@ import engine.lighting.PointLight;
 import engine.mesh.MeshMaker;
 import engine.scene.Material;
 import engine.scene.MaterialNode;
-import engine.scene.MeshCombo;
 import engine.scene.Model;
 import engine.scene.ModelManager;
-import engine.scene.ObjLoader;
 import engine.scene.Texture;
 
 public class SceneSetup {
@@ -25,6 +21,12 @@ public class SceneSetup {
     public static void init(LightManager lights, ModelManager models) {
         setupModels(models);
         setupLights(lights);
+    }
+
+    public static void update(float deltaTime, ModelManager models) {
+        models.getModel("cube1").rotation().x += deltaTime;
+        models.getModel("cube2").rotation().y += deltaTime;
+        models.getModel("cube2").rotation().z += deltaTime;
     }
 
     private static void setupLights(LightManager lights) {
@@ -80,15 +82,15 @@ public class SceneSetup {
         Model cube6 = new Model(MeshMaker.cube(), defaultMat);
         cube6.position().z = -5;
 
-        List<MeshCombo> vespaMeshes = ObjLoader.load("giga-engine/src/main/java/resources/models/vespa.obj");
+        // List<MeshCombo> vespaMeshes = ObjLoader.load("giga-engine/src/main/java/resources/models/vespa.obj");
 
-        for (MeshCombo mesh : vespaMeshes) {
-            if (mesh.getName().equals("mesh_0_1")) {
-                models.addModel(mesh.getName(), new Model(mesh.getMesh(), vespaMat));
-            } else {
-                models.addModel(mesh.getName(), new Model(mesh.getMesh(), defaultMat));
-            }
-        }
+        // for (MeshCombo mesh : vespaMeshes) {
+        //     if (mesh.getName().equals("mesh_0_1")) {
+        //         models.addModel(mesh.getName(), new Model(mesh.getMesh(), vespaMat));
+        //     } else {
+        //         models.addModel(mesh.getName(), new Model(mesh.getMesh(), defaultMat));
+        //     }
+        // }
 
         models.addModel("cube1", cube1);
         models.addModel("cube2", cube2);
