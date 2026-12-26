@@ -9,6 +9,7 @@ import org.lwjgl.glfw.*;
 public class Window {
 
     private final long windowId;
+    private boolean cursorLocked;
 
     public Window(int width, int height, String name) {
         if (!glfwInit()) {
@@ -20,8 +21,9 @@ public class Window {
         }
         glfwMakeContextCurrent(windowId);
         glfwSwapInterval(1);
-        glfwSetInputMode(windowId, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
         createCapabilities();
+        
+        cursorLocked = false;
     }
 
     public long windowId() {
@@ -38,8 +40,18 @@ public class Window {
         glfwSetWindowMonitor(windowId, monitor, 0, 0, mode.width(), mode.height(), mode.refreshRate());
     }
 
+    public void toggleCursor() {
+        int mode = cursorLocked ? GLFW_CURSOR_NORMAL : GLFW_CURSOR_DISABLED;
+        cursorLocked = !cursorLocked;
+        glfwSetInputMode(windowId, GLFW_CURSOR, mode);
+    }
+
     public void setResizeCallback(GLFWFramebufferSizeCallbackI callback) {
         glfwSetFramebufferSizeCallback(windowId, callback);
+    }
+
+    public boolean cursorLocked() {
+        return cursorLocked;
     }
 
     public void update() {

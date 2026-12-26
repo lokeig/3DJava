@@ -22,10 +22,11 @@ public class CameraController {
         this.rotationSpeed = rotationSpeed;
     }
 
-    public void handleInput(float deltaTime, InputManager input, Camera camera) {
-        camera.angle().y -= (float) input.mouseDeltaX() * sensitivity;
-        camera.angle().x -= (float) input.mouseDeltaY() * sensitivity;
-
+    public void handleInput(float deltaTime, InputManager input, Camera camera, boolean cursorLocked) {
+        if (cursorLocked) {
+            camera.angle().y -= (float) input.mouseDeltaX() * sensitivity;
+            camera.angle().x -= (float) input.mouseDeltaY() * sensitivity;
+        }
         float actualMovementSpeed = moveSpeed;
         if (input.isKeyDown(GLFW_KEY_LEFT_CONTROL)) {
             actualMovementSpeed *= 0.2;

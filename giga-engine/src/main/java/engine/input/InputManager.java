@@ -8,7 +8,8 @@ public class InputManager {
 
     private final boolean[] keysDown;
     private final boolean[] keysPressed;
-    private final boolean[] mouseButtons;
+    private final boolean[] mouseButtonsDown;
+    private final boolean[] mouseButtonsPressed;
 
     private double mouseX;
     private double mouseY;
@@ -20,7 +21,8 @@ public class InputManager {
         keysDown = new boolean[GLFW_KEY_LAST + 1];
         keysPressed = new boolean[GLFW_KEY_LAST + 1];
 
-        mouseButtons = new boolean[GLFW_MOUSE_BUTTON_LAST + 1];
+        mouseButtonsDown = new boolean[GLFW_MOUSE_BUTTON_LAST + 1];
+        mouseButtonsPressed = new boolean[GLFW_MOUSE_BUTTON_LAST + 1];
 
         glfwSetKeyCallback(windowId, (window, key, scancode, action, mods) -> {
             if (key < 0 || key > GLFW_KEY_LAST) {
@@ -29,13 +31,20 @@ public class InputManager {
             if (action == GLFW_PRESS) {
                 keysDown[key] = true;
                 keysPressed[key] = true;
-            }
-            else if (action == GLFW_RELEASE) {
+            } else if (action == GLFW_RELEASE) {
                 keysDown[key] = false;
             }
         });
         glfwSetMouseButtonCallback(windowId, (window, button, action, mods) -> {
-            mouseButtons[button] = action != GLFW_RELEASE;
+            if (button < 0 || button > GLFW_MOUSE_BUTTON_LAST) {
+                return;
+            }
+            if (action == GLFW_PRESS) {
+                mouseButtonsDown[button] = true;
+                mouseButtonsPressed[button] = true;
+            } else if (action == GLFW_RELEASE) {
+                mouseButtonsDown[button] = false;
+            }
         });
         glfwSetCursorPosCallback(windowId, (window, x, y) -> {
             if (!mouseInitialized) {
@@ -60,7 +69,11 @@ public class InputManager {
     }
 
     public boolean isMouseButtonDown(int key) {
-        return mouseButtons[key];
+        return mouseButtonsDown[key];
+    }
+
+    public boolean isMouseButtonPressed(int key) {
+        return mouseButtonsPressed[key];
     }
 
     public double mouseDeltaX() {
@@ -78,6 +91,7 @@ public class InputManager {
 
     public void refresh() {
         Arrays.fill(keysPressed, false);
+        Arrays.fill(mouseButtonsPressed, false);
         resetMouseDelta();
     }
 }
