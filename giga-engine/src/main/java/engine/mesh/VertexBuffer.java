@@ -11,6 +11,8 @@ public class VertexBuffer {
 
         glBindBuffer(GL_ARRAY_BUFFER, id);
         glBufferData(GL_ARRAY_BUFFER, vertices, GL_STATIC_DRAW);
+
+        glBindBuffer(GL_ARRAY_BUFFER, 0);
     }
 
     public int id() {
@@ -25,7 +27,7 @@ public class VertexBuffer {
         glBindBuffer(GL_ARRAY_BUFFER, 0);
     }
 
-    public void dispose() {
+    public void destroy() {
         glDeleteBuffers(id);
     }
 }

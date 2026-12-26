@@ -46,9 +46,9 @@ public class Mesh {
         return vertexArray;
     }
 
-    public void dispose() {
-        vertexBuffer.dispose();
-        indexBuffer.dispose();
-        vertexArray.dispose();
+    public void destroy() {
+        vertexBuffer.destroy();
+        indexBuffer.destroy();
+        vertexArray.destroy();
     }
 }

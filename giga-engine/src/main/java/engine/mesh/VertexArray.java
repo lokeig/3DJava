@@ -47,7 +47,7 @@ public class VertexArray {
         glEnableVertexAttribArray(4);
     }
 
-    public void dispose() {
+    public void destroy() {
         glDeleteVertexArrays(id);
     }
 }

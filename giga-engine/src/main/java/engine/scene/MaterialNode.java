@@ -39,4 +39,9 @@ public class  MaterialNode {
         return texture;
     }
 
+    public void destroy() {
+        if (texture != null) {
+            texture.destroy();
+        }
+    }
 }

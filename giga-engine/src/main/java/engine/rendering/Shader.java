@@ -8,11 +8,13 @@ import java.util.Map;
 
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
+import org.joml.Vector4f;
 
 public class Shader {
 
     private final int programId;
     private final Map<String, Integer> uniformIds;
+    private final float[] matrixBuffer = new float[16];
 
     public Shader(String vertexPath, String fragmentPath) {
         programId = createShaderProgram(vertexPath, fragmentPath);
@@ -52,14 +54,13 @@ public class Shader {
     }
 
     private int getUniformLocation(String name) {
-        Integer value = uniformIds.get(name);
-        if (value == null) {
+        Integer cachedLocation = uniformIds.get(name);
+        if (cachedLocation == null) {
             int newValue = glGetUniformLocation(programId, name);
             uniformIds.put(name, newValue);
             return newValue;
-        } else {
-            return value;
         }
+        return cachedLocation;
     }
 
     public void use() {
@@ -67,15 +68,20 @@ public class Shader {
     }
 
     public void setMatrix4f(String name, Matrix4f data) {
-        float[] flat4x4f = new float[16];
-        data.get(flat4x4f);
-        glUniformMatrix4fv(getUniformLocation(name), false, flat4x4f);
+        data.get(matrixBuffer);
+        glUniformMatrix4fv(getUniformLocation(name), false, matrixBuffer);
     }
 
     public void setVector3f(String name, Vector3f data) {
-        float[] flat3x1f = new float[3];
-        data.get(flat3x1f);
-        glUniform3fv(getUniformLocation(name), flat3x1f);
+        glUniform3f(getUniformLocation(name), data.x, data.y, data.z);
+    }
+
+    public void setVector4f(String name, Vector4f data) {
+        glUniform4f(getUniformLocation(name), data.x, data.y, data.z, data.w);
+    }
+
+    public void setVector4f(String name, float x, float y, float z, float w) {
+        glUniform4f(getUniformLocation(name), x, y, z, w);
     }
 
     public void setInt(String name, int data) {
@@ -88,5 +94,10 @@ public class Shader {
 
     public void setBool(String name, boolean data) {
         glUniform1i(getUniformLocation(name), data ? 1 : 0);
+    }
+
+    public void destroy() {
+        glDeleteProgram(programId);
+        uniformIds.clear();
     }
 }

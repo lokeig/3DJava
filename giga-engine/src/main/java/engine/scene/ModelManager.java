@@ -5,22 +5,30 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ModelManager {
-    
-    private Map<String, Model> nameToMesh = new HashMap<>();
+
+    private Map<String, Model> models = new HashMap<>();
 
     public void addModel(String name, Model model) {
-        nameToMesh.put(name, model);
+        models.put(name, model);
     }
 
     public Model getModel(String name) {
-        return nameToMesh.get(name);
+        return models.get(name);
     }
 
     public void removeModel(String name) {
-        nameToMesh.remove(name);
+        models.remove(name);
     }
 
     public Collection<Model> getModels() {
-        return nameToMesh.values();
+        return models.values();
+    }
+
+    public void destroy() {
+        for (Model model : models.values()) {
+            model.mesh().destroy();
+            model.material().destroy();
+        }
+        models.clear();
     }
 }
