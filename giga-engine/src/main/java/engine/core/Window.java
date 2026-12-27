@@ -22,7 +22,7 @@ public class Window {
         glfwMakeContextCurrent(windowId);
         glfwSwapInterval(1);
         createCapabilities();
-        
+
         cursorLocked = false;
     }
 

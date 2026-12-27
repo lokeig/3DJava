@@ -1,15 +1,21 @@
 package engine.core;
 
-import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE;
+import static org.lwjgl.glfw.GLFW.GLFW_KEY_F;
+import static org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT;
+import static org.lwjgl.glfw.GLFW.glfwGetTime;
+import static org.lwjgl.glfw.GLFW.glfwPollEvents;
 import static org.lwjgl.opengl.GL11.glViewport;
 
-import engine.input.*;
+import engine.input.InputManager;
 import engine.lighting.LightManager;
-import engine.rendering.*;
-import engine.scene.*;
-import engine.ui.UIElement;
-import engine.ui.UIViewport;
-import engine.ui.lowlevel.*;
+import engine.rendering.Renderer;
+import engine.scene.Camera;
+import engine.scene.Model;
+import engine.scene.ModelManager;
+import engine.ui.highlevel.UIElement;
+import engine.ui.lowlevel.UIProjection;
+import engine.ui.lowlevel.UIRenderer;
 
 public class Engine {
 
@@ -22,7 +28,7 @@ public class Engine {
 
     private final UIProjection uiProjection;
     private final UIRenderer uiRenderer;
-    private final UIManager uiManager;
+    private final UILayout layout;
 
     private final InputManager input;
     private final CameraController cameraController;
@@ -49,20 +55,17 @@ public class Engine {
 
         uiProjection = new UIProjection(screenWidth, screenHeight);
         uiRenderer = new UIRenderer(uiProjection);
-        uiManager = new UIManager();
+        layout = new UILayout();
+        layout.root().layout(0, 0, screenWidth, screenHeight);
 
         SceneSetup.init(lights, models);
 
         window.setResizeCallback((window, newWidth, newHeight) -> {
             uiProjection.resize(newWidth, newHeight);
+            layout.resize(newWidth, newHeight);
             screenWidth = newWidth;
             screenHeight = newHeight;
         });
-
-        UILayout layout = new UILayout();
-        for (UINode element : layout.elements()) {
-            uiManager.addChildren(element);
-        }
     }
 
     public void start() {
@@ -94,29 +97,27 @@ public class Engine {
         lastTime = currentTime;
         return deltaTime;
     }
-
+    
     private void render() {
-        uiManager.calculateLayout(screenWidth, screenHeight);
-
         renderer.clearScreen();
 
-        for (UIViewport viewport : uiManager.getViewports()) {
+        for (UIElement viewport : layout.viewports()) {
             setupViewport(viewport, camera);
             for (Model model : models.getModels()) {
                 renderer.render(model);
             }
         }
         uiRenderer.begin(screenWidth, screenHeight);
-        uiManager.render(uiRenderer);
+        layout.root().render(uiRenderer);
         uiRenderer.end();
     }
 
-    private void setupViewport(UIViewport viewport, Camera camera) {
-        int viewportWidth = (int) viewport.drawWidth();
-        int viewportHeight = (int) viewport.drawHeight();
+    private void setupViewport(UIElement viewport, Camera camera) {
+        int viewportWidth = (int) viewport.w();
+        int viewportHeight = (int) viewport.h();
 
-        int viewportX = (int) viewport.drawX();
-        int viewportY = screenHeight - (int) viewport.drawY() - (int) viewportHeight;
+        int viewportX = (int) viewport.x();
+        int viewportY = screenHeight - (int) viewport.y() - (int) viewportHeight;
 
         if (viewportWidth <= 0 || viewportHeight <= 0) {
             return;

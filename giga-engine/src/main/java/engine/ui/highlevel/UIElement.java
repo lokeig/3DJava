@@ -1,13 +1,14 @@
 package engine.ui.highlevel;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import engine.ui.lowlevel.UIRenderer;
 
-public class UINode {
+public class UIElement {
 
-    private final List<UINode> children = new ArrayList<>();
+    private final List<UIElement> children = new ArrayList<>();
     private UIDirection direction = UIDirection.COLUMN;
 
     private UISize width = UISize.fill();
@@ -16,34 +17,36 @@ public class UINode {
     private float r, g, b, a;
     private float x, y, w, h;
 
-    public static UINode box() {
-        return new UINode();
+    private boolean visible;
+
+    public static UIElement box() {
+        return new UIElement();
     }
 
-    public static UINode column(UINode... children) {
-        return new UINode().direction(UIDirection.COLUMN).addChildren(children);
+    public static UIElement column(UIElement... children) {
+        return new UIElement().direction(UIDirection.COLUMN).addChildren(children);
     }
 
-    public static UINode row(UINode... children) {
-        return new UINode().direction(UIDirection.ROW).addChildren(children);
+    public static UIElement row(UIElement... children) {
+        return new UIElement().direction(UIDirection.ROW).addChildren(children);
     }
 
-    public UINode direction(UIDirection direction) {
+    public UIElement direction(UIDirection direction) {
         this.direction = direction;
         return this;
     }
 
-    public UINode width(UISize width) {
+    public UIElement width(UISize width) {
         this.width = width;
         return this;
     }
 
-    public UINode height(UISize height) {
+    public UIElement height(UISize height) {
         this.height = height;
         return this;
     }
 
-    public UINode color(float r, float g, float b, float a) {
+    public UIElement color(float r, float g, float b, float a) {
         this.r = r;
         this.g = g;
         this.b = b;
@@ -51,15 +54,21 @@ public class UINode {
         return this;
     }
 
-    public UINode color(float r, float g, float b) {
+    public UIElement color(float r, float g, float b) {
         return color(r, g, b, 1.0f);
     }
 
-    public UINode addChildren(UINode... children) {
-        for (UINode child : children) {
-            this.children.add(child);
-        }
+    public UIElement addChildren(UIElement... children) {
+        this.children.addAll(Arrays.asList(children));
         return this;
+    }
+
+    public void setVisible(boolean status) {
+        visible = status;
+    }
+
+    public boolean isVisible() {
+        return visible;
     }
 
     public void layout(float x, float y, float w, float h) {
@@ -82,7 +91,7 @@ public class UINode {
         float used = 0;
         float totalWeight = 0;
 
-        for (UINode child : children) {
+        for (UIElement child : children) {
             if (child.width.type() == UISizeType.FILL) {
                 totalWeight += child.width.value();
             } else {
@@ -92,7 +101,7 @@ public class UINode {
         float remaining = Math.max(0, w - used);
 
         float currentX = x;
-        for (UINode child : children) {
+        for (UIElement child : children) {
             float childWidth;
             if (child.width.type() == UISizeType.FILL) {
                 childWidth = totalWeight > 0 ? remaining * child.width.value() / totalWeight : 0;
@@ -114,7 +123,7 @@ public class UINode {
         float used = 0;
         float totalWeight = 0;
 
-        for (UINode child : children) {
+        for (UIElement child : children) {
             if (child.height.type() == UISizeType.FILL) {
                 totalWeight += child.height.value();
             } else {
@@ -124,7 +133,7 @@ public class UINode {
         float remaining = Math.max(0, h - used);
 
         float currentY = y;
-        for (UINode child : children) {
+        for (UIElement child : children) {
             float childHeight;
             if (child.height.type() == UISizeType.FILL) {
                 childHeight = totalWeight > 0 ? remaining * child.height.value() / totalWeight : 0;
@@ -143,15 +152,18 @@ public class UINode {
     }
 
     public void render(UIRenderer renderer) {
+        if (!visible) {
+            return;
+        }
         if (a > 0) {
             renderer.drawRectangle(x, y, w, h, r, g, b, a);
         }
-        for (UINode child : children) {
+        for (UIElement child : children) {
             child.render(renderer);
         }
     }
 
-    public List<UINode> children() {
+    public List<UIElement> children() {
         return children;
     }
 

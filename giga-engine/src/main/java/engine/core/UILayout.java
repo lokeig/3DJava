@@ -1,34 +1,42 @@
 package engine.core;
 
-import static engine.ui.highlevel.UINode.*;
-import static engine.ui.highlevel.UISize.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 
-import engine.ui.highlevel.UINode;
+import engine.ui.highlevel.UIElement;
+import static engine.ui.highlevel.UIElement.box;
+import static engine.ui.highlevel.UIElement.column;
+import static engine.ui.highlevel.UIElement.row;
+import static engine.ui.highlevel.UISize.px;
 
 public class UILayout {
 
-    private final UINode viewport = box().color(0f, 0f, 1f);
+    private final UIElement viewport = box();
 
-    private final UINode root = column(
-            box().height(px(60)).color(1f, 0f, 0f), // header
+    private final Collection<UIElement> viewports = new ArrayList<>(Arrays.asList(viewport));
 
+    private final UIElement root = column(
+            // Header
+            box().height(px(60)).color(1.0f, 0.0f, 0.0f),
+            // Middle
             row(
-                    viewport,
-                    box().width(px(300)).color(0.2f, 0.2f, 0.2f) // toolbar
+                    viewport, // Viewport
+                    box().width(px(300)).color(0.2f, 0.2f, 0.2f) // Toolbar
             ).color(0f, 1f, 0f, 0.5f),
-
-            box().height(px(40)).color(1f, 1f, 0f) // footer
+            // Footer
+            box().height(px(40)).color(1.0f, 1.0f, 0.0f)
     );
 
     public void resize(int windowWidth, int windowHeight) {
         root.layout(0, 0, windowWidth, windowHeight);
     }
 
-    public UINode root() {
+    public UIElement root() {
         return root;
     }
 
-    public UINode viewport() {
-        return viewport;
+    public Collection<UIElement> viewports() {
+        return viewports;
     }
 }
